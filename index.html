@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Lead Generation Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* surfaces */
+    --bg:#eef1f8; --card:#ffffff; --panel:#f7f9fd; --line:#e5e9f3; --line2:#eef1f9;
+    --ink:#141c30; --ink2:#1c2740; --muted:#5a6886; --muted2:#94a0bc;
+    /* command header — deep vivid blue from the palette */
+    --hd1:#04235f; --hd2:#0a4fc0;
+    /* state */
+    --up:#0bab6e; --up-bg:#d7f5e8; --dn:#ff1d58; --dn-bg:#ffe0e8; --flat:#94a0bc; --flat-bg:#eef1f9;
+    /* channel palette — bold, anchored on the uploaded swatches */
+    --c-live:#0049b7;     /* deep blue */
+    --c-mailers:#ffb31c;  /* amber     */
+    --c-kubaru:#00ddff;   /* cyan      */
+    --c-purl:#8a4fff;     /* violet    */
+    --c-emma:#ff1d58;     /* red       */
+    --c-renewals:#00c281; /* emerald   */
+    --c-rachel:#f75990;   /* pink      */
+    /* signature accent (the pale yellow) */
+    --accent-y:#fff685;
+    --display:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;color:var(--ink);padding:28px 16px;font-family:var(--body);
+    background:
+      radial-gradient(900px 520px at 6% -10%, #e7eefb, transparent 60%),
+      radial-gradient(820px 560px at 114% 0%, #eaf6fb, transparent 55%),
+      var(--bg);
+    background-attachment:fixed;}
+  .num{font-family:var(--display);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;}
+
+  .wrap{max-width:1180px;margin:0 auto;background:var(--card);border:1px solid #e3e7ef;border-radius:20px;
+    overflow:hidden;box-shadow:0 34px 80px -38px rgba(24,27,39,.40), 0 2px 10px rgba(24,27,39,.05);}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .reveal{animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both;}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+
+  /* ===== command header ===== */
+  .hd{position:relative;background:linear-gradient(135deg,var(--hd1),var(--hd2));padding:26px 30px 22px;overflow:hidden;}
+  .hd::after{content:"";position:absolute;right:-90px;top:-130px;width:360px;height:360px;border-radius:50%;
+    background:radial-gradient(circle,rgba(0,221,255,.22),transparent 64%);pointer-events:none;}
+  .hd::before{content:"";position:absolute;left:-70px;bottom:-150px;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(247,89,144,.20),transparent 64%);pointer-events:none;}
+  .hd-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;}
+  .eyebrow{margin:0;font-size:10.5px;color:#9aa1bd;letter-spacing:2.4px;text-transform:uppercase;font-weight:600;
+    display:flex;align-items:center;gap:9px;}
+  .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,#ff1d58,#fff685,#00ddff);}
+  .hd h1{margin:12px 0 0;font-family:var(--display);font-size:33px;line-height:1;font-weight:700;color:#f6f8fc;letter-spacing:-1.1px;}
+  .hd h1 .lt{font-weight:400;color:#8c93b0;}
+  .hd .tagline{margin:8px 0 0;font-size:11.5px;color:#888fab;font-weight:500;}
+
+  /* live readout chip */
+  .readout{position:relative;z-index:1;text-align:right;}
+  .readout .rlab{font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:#7f86a3;font-weight:600;}
+  .readout .rval{font-family:var(--display);font-size:30px;font-weight:700;color:#fff;letter-spacing:-1px;line-height:1.05;margin-top:3px;}
+  .readout .rsub{font-size:10.5px;color:#9aa1bd;font-weight:500;margin-top:2px;}
+  .readout .hdspark{width:230px;height:38px;margin-top:3px;margin-left:auto;}
+  .readout .hdspark-lab{font-size:9px;color:#7f86a3;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-top:14px;}
+  @media(max-width:720px){ .readout .hdspark{display:none;} .readout .hdspark-lab{display:none;} }
+
+  /* ===== filter bar ===== */
+  .controls{position:relative;z-index:1;margin-top:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;}
+  .ctl{display:flex;flex-direction:column;gap:6px;}
+  .ctl label{font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:#7f86a3;font-weight:600;padding-left:2px;}
+  .selwrap{position:relative;}
+  .selwrap::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid #aeb4cc;
+    border-bottom:2px solid #aeb4cc;transform:translateY(-65%) rotate(45deg);pointer-events:none;}
+  select{appearance:none;-webkit-appearance:none;font-family:var(--body);font-size:13px;font-weight:600;color:#f1f3fa;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:11px 40px 11px 15px;
+    min-width:188px;cursor:pointer;transition:border-color .15s,background .15s;}
+  select:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);}
+  select:focus{outline:2px solid var(--c-kubaru);outline-offset:1px;}
+  select option{color:#1d2130;background:#fff;}
+  .rseg{display:inline-flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:3px;gap:2px;}
+  .rseg button{font-family:var(--body);font-size:12px;font-weight:600;color:#aab0c8;background:transparent;border:0;
+    padding:8px 13px;border-radius:8px;cursor:pointer;transition:.14s;}
+  .rseg button:hover{color:#e6e9f4;}
+  .rseg button.on{background:#f6f8fc;color:#19303a;box-shadow:0 1px 3px rgba(0,0,0,.25);}
+  .winbadge{margin-left:auto;align-self:flex-end;font-size:10.5px;color:#8c93b0;font-weight:500;}
+  .winbadge b{color:#cfd4e4;font-weight:600;}
+
+  .ribbon{display:flex;height:4px;}
+  .ribbon span{flex:1;}
+
+  /* ===== KPI strip ===== */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 18px;}
+  @media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr);}}
+  .kpi{background:linear-gradient(180deg,#fff,var(--panel));border:1px solid var(--line);border-radius:14px;
+    padding:15px 16px 14px 19px;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(24,27,39,.04);}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:0 4px 4px 0;background:var(--accent,#c7ccd8);}
+  .kpi .klab{font-size:9px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--muted2);}
+  .kpi .kval{font-family:var(--display);font-size:28px;font-weight:700;color:var(--ink2);letter-spacing:-1.1px;margin-top:5px;line-height:1;
+    display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
+  .kpi .kval .pill{font-family:var(--body);font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;letter-spacing:.2px;}
+  .kpi .ksub{font-size:10px;font-weight:600;color:var(--muted);margin-top:5px;}
+  .pill.up{color:var(--up);background:var(--up-bg);} .pill.dn{color:var(--dn);background:var(--dn-bg);} .pill.flat{color:var(--flat);background:var(--flat-bg);}
+
+  /* ===== context strip ===== */
+  .ctxbar{margin:0 18px 4px;display:flex;gap:10px;flex-wrap:wrap;}
+  .ctxbar .cx{flex:1;min-width:150px;background:linear-gradient(135deg,#f1f6f8,#fbfdfe);border:1px solid var(--line);
+    border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:11px;}
+  .ctxbar .cx .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .ctxbar .cx .t{font-size:9px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted2);}
+  .ctxbar .cx .v{font-family:var(--display);font-size:17px;font-weight:700;color:var(--ink2);letter-spacing:-.5px;line-height:1.1;}
+  .ctxbar .cx .v small{font-family:var(--body);font-size:10px;font-weight:600;color:var(--muted);letter-spacing:0;}
+
+  /* ===== generic panel ===== */
+  .panel{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(24,27,39,.04);}
+  .ph{padding:15px 19px 13px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+  .ph h2{margin:0;font-family:var(--display);font-size:15px;font-weight:600;color:var(--ink2);letter-spacing:-.2px;}
+  .ph .sub{margin:4px 0 0;font-size:10.5px;color:var(--muted2);font-weight:500;}
+  .ph .phr{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink2);letter-spacing:-.6px;white-space:nowrap;}
+
+  .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin:12px 18px;}
+  @media(max-width:860px){.grid2{grid-template-columns:1fr;}}
+
+  /* channel ranking bars */
+  .rk{padding:14px 18px 16px;display:flex;flex-direction:column;gap:11px;}
+  /* 100% channel-share bar */
+  .sharebar{margin:13px 18px 0;display:flex;height:14px;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04), 0 1px 2px rgba(24,27,39,.06);}
+  .sharebar .seg{height:100%;display:flex;align-items:center;justify-content:center;position:relative;min-width:0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28);transition:flex-basis .5s cubic-bezier(.2,.75,.2,1);}
+  .sharebar .seg span{font-size:8px;font-weight:800;color:inherit;opacity:.95;white-space:nowrap;}
+  .rrow{display:grid;grid-template-columns:128px 1fr 78px;align-items:center;gap:11px;}
+  .rrow .rlab{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap;}
+  .rrow .sw{width:10px;height:10px;border-radius:3px;flex-shrink:0;box-shadow:0 0 0 1px rgba(0,0,0,.05);}
+  .rrow .track{background:#eef1f6;border-radius:7px;height:22px;overflow:hidden;position:relative;}
+  .rrow .fill{display:block;height:100%;border-radius:7px;min-width:4px;transform-origin:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.38);animation:growX .75s cubic-bezier(.2,.75,.2,1) both;}
+  .rrow .rv{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+  .rrow .rv .n{font-family:var(--display);font-weight:700;font-size:14px;color:var(--ink2);}
+  .rrow .rv .d{font-size:9px;font-weight:700;padding:1px 5px;border-radius:5px;}
+  .rrow.dim{opacity:.32;}
+
+  /* momentum / trending board (signature) */
+  .mom{padding:8px 14px 14px;display:flex;flex-direction:column;}
+  .mrow{display:grid;grid-template-columns:120px 1fr 92px;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line2);}
+  .mrow:last-child{border-bottom:0;}
+  .mrow .mlab{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink2);}
+  .mrow .mlab .sw{width:9px;height:9px;border-radius:3px;}
+  .mrow .spark{height:34px;}
+  .mrow .mtag{display:flex;align-items:center;justify-content:flex-end;gap:6px;}
+  .mrow .arrow{font-size:13px;font-weight:800;}
+  .mrow .mpct{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:-.3px;}
+  .up-c{color:var(--up);} .dn-c{color:var(--dn);} .flat-c{color:var(--flat);}
+
+  /* monthly production chart */
+  .chart-card{margin:12px 18px;}
+  .ch-dark{background:linear-gradient(135deg,var(--hd1),var(--hd2));}
+  .ch-dark h2{color:#f6f8fc;} .ch-dark .sub{color:#9aa1bd;}
+  .ph .leg{display:flex;gap:13px;flex-wrap:wrap;align-items:center;}
+  .ph .leg span{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;color:#cfd4e4;}
+  .ph .leg i{width:10px;height:10px;border-radius:3px;}
+  .plotwrap{padding:20px 19px 10px;}
+  .plot{position:relative;display:flex;align-items:flex-end;gap:9px;height:280px;border-bottom:1.5px solid #e4e8f0;}
+  .gridlines{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;}
+  .gridlines span{position:absolute;left:0;right:0;height:1px;background:#eef1f7;}
+  .gridlines span b{position:absolute;left:0;top:-13px;font-family:var(--display);font-size:8px;font-weight:600;color:var(--muted2);font-style:normal;}
+  .mcol{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .mcol .tot{font-family:var(--display);font-size:11px;font-weight:700;color:var(--ink2);margin-bottom:6px;animation:fade .5s ease both;animation-delay:.45s;}
+  .mcol .tot .mtd{display:block;font-size:7px;font-weight:700;letter-spacing:.5px;color:var(--muted2);}
+  .mcol .stack{width:80%;max-width:58px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:8px 8px 0 0;
+    overflow:hidden;position:relative;box-shadow:0 5px 14px -4px rgba(18,58,82,.26), 0 1px 2px rgba(18,58,82,.10);transform-origin:bottom;animation:growY .7s cubic-bezier(.2,.75,.2,1) both;}
+  .mcol .stack::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:8px 8px 0 0;
+    background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 26%),
+      linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,0) 22%);}
+  .mcol .seg{width:100%;display:flex;align-items:center;justify-content:center;position:relative;
+    box-shadow:inset 0 -1px 0 rgba(255,255,255,.22);}
+  .mcol .seg .sv{font-family:var(--display);font-size:9.5px;font-weight:700;color:inherit;opacity:.96;letter-spacing:.1px;}
+  .mcol.partial .stack{opacity:.6;background:repeating-linear-gradient(45deg,rgba(255,255,255,.35),rgba(255,255,255,.35) 3px,transparent 3px,transparent 6px);}
+  .mcol:hover .stack{filter:brightness(1.07);}
+  .mcol .tip{position:absolute;bottom:100%;margin-bottom:8px;background:#181b27;color:#fff;border-radius:9px;padding:9px 11px;
+    font-size:10.5px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .14s;z-index:7;box-shadow:0 10px 26px rgba(0,0,0,.32);}
+  .mcol .tip b{font-family:var(--display);}
+  .mcol:hover .tip{opacity:1;}
+  .mlabels{display:flex;gap:9px;margin-top:9px;}
+  .mlabels div{flex:1;text-align:center;font-size:9px;font-weight:600;color:var(--muted);}
+  .mlabels div .yr{display:block;font-size:7.5px;color:var(--muted2);}
+
+  /* reps leaderboard */
+  .reps{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px;}
+  .rep{display:grid;grid-template-columns:78px 178px 1fr 90px;align-items:center;gap:12px;}
+  .rep .who{display:flex;align-items:center;gap:10px;min-width:0;}
+  .actbtn{display:inline-flex;align-items:center;gap:5px;font-family:var(--body);font-size:9.5px;font-weight:700;
+    letter-spacing:.3px;text-transform:uppercase;color:var(--up);background:var(--up-bg);border:1px solid transparent;
+    border-radius:999px;padding:4px 8px;cursor:pointer;transition:.14s;white-space:nowrap;}
+  .actbtn .adot{width:6px;height:6px;border-radius:50%;background:var(--up);}
+  .actbtn:hover{filter:brightness(.97);box-shadow:0 1px 4px rgba(11,171,110,.25);}
+  .ina-strip{margin:2px 18px 16px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;
+    padding:11px 13px;background:var(--panel);border:1px dashed var(--line);border-radius:12px;}
+  .ina-strip .ina-lab{font-size:9.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted2);margin-right:3px;}
+  .ina-chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--body);font-size:11px;font-weight:600;
+    color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 8px 4px 11px;cursor:pointer;transition:.14s;}
+  .ina-chip:hover{color:var(--ink2);border-color:var(--c-renewals);box-shadow:0 1px 4px rgba(0,194,129,.18);}
+  .ina-chip .x{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
+    background:var(--up-bg);color:var(--up);font-weight:800;font-size:12px;line-height:1;}
+  .rep .av{width:30px;height:30px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-size:11px;font-weight:700;color:#fff;letter-spacing:.3px;}
+  .rep .nm{min-width:0;}
+  .rep .nm .n{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .rep .nm .role{display:block;font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted2);}
+  .rep .track{background:#eef1f6;border-radius:7px;height:20px;overflow:hidden;}
+  .rep .fill{display:block;height:100%;border-radius:7px;min-width:4px;transform-origin:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.34);animation:growX .7s cubic-bezier(.2,.75,.2,1) both;}
+  .rep .fill.mix{display:flex;}
+  .rep .fill.mix .ms{height:100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.30), inset -1px 0 0 rgba(255,255,255,.16);}
+  .rep .fill.mix .ms:first-child{border-radius:7px 0 0 7px;} .rep .fill.mix .ms:last-child{border-radius:0 7px 7px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.30);}
+  .rep .rv{text-align:right;display:flex;flex-direction:column;align-items:flex-end;}
+  .rep .rv .n{font-family:var(--display);font-weight:700;font-size:14px;color:var(--ink2);}
+  .rep .rv .s{font-size:9px;font-weight:600;color:var(--muted2);}
+  .role-agent{background:linear-gradient(180deg,#7badf0,#5693e9 62%,#4e85d6);}
+  .role-client{background:linear-gradient(180deg,#74cabd,#52b5a6 62%,#46a596);}
+
+  .empty{padding:30px 19px;text-align:center;color:var(--muted2);font-size:12px;font-weight:500;}
+
+  /* spotlight · auto insights */
+  .splite{font-family:var(--body);font-size:11px;font-weight:600;color:var(--muted2);letter-spacing:0;}
+  /* on/off switch */
+  .swbtn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;padding:4px;font-family:var(--body);}
+  .swbtn .sw-lab{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted2);}
+  .swbtn.on .sw-lab{color:var(--up);}
+  .swbtn .sw-track{width:38px;height:22px;border-radius:999px;background:#d4d9e6;position:relative;transition:.18s;box-shadow:inset 0 1px 2px rgba(20,28,48,.12);}
+  .swbtn.on .sw-track{background:var(--up);}
+  .swbtn .sw-knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 3px rgba(20,28,48,.3);}
+  .swbtn.on .sw-knob{left:18px;}
+  .insights{padding:15px 18px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+  @media(max-width:760px){ .insights{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:480px){ .insights{grid-template-columns:1fr;} }
+  .ins{position:relative;padding:11px 13px 12px 16px;border-radius:13px;background:var(--panel);border:1px solid var(--line);overflow:hidden;}
+  .ins::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--muted2);}
+  .ins.key{background:#fff;border-color:#e6e9f3;box-shadow:0 3px 12px -7px rgba(20,28,48,.28);}
+  .ins.key::before{width:4px;background:var(--ink2);}
+  .ins.up::before{background:var(--up);} .ins.down::before{background:var(--dn);}
+  .ins.key.up::before{background:var(--up);} .ins.key.down::before{background:var(--dn);}
+  .ins .tag{font-size:8px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--muted2);}
+  .ins.key .tag{color:var(--ink2);}
+  .ins .met{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.7px;color:var(--ink2);margin-top:4px;display:flex;align-items:baseline;gap:5px;line-height:1;}
+  .ins .met .up{color:var(--up);} .ins .met .down{color:var(--dn);}
+  .ins .met .ar{font-size:11px;font-weight:800;}
+  .ins .lab{font-size:11px;font-weight:700;color:var(--ink2);margin-top:6px;line-height:1.25;}
+  .ins .note{font-size:10px;color:var(--muted);margin-top:1px;line-height:1.3;}
+  .ins.tina{background:linear-gradient(180deg,#fff,var(--panel));border-style:dashed;}
+  .ins.tina::before{background:var(--accent-y);}
+  .ins-off{grid-column:1/-1;padding:22px;text-align:center;color:var(--muted2);font-size:12px;font-weight:600;}
+
+  /* methodology note — collapsed, expands on hover */
+  .notewrap{border-top:1px solid var(--line);background:var(--panel);}
+  .note-trigger{width:100%;display:flex;align-items:center;gap:9px;background:none;border:0;cursor:help;
+    font-family:var(--body);font-size:11px;font-weight:700;color:var(--muted);padding:11px 24px;text-align:left;letter-spacing:.2px;}
+  .note-trigger .ni{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;
+    background:var(--c-live);color:#fff;font-size:9px;font-weight:800;font-style:italic;flex-shrink:0;}
+  .note-trigger .note-hint{font-weight:500;color:var(--muted2);font-size:10px;}
+  .note-trigger .note-chev{margin-left:auto;color:var(--muted2);font-size:10px;transition:transform .25s;}
+  .notewrap:hover .note-trigger{color:var(--ink2);}
+  .notewrap:hover .note-trigger .note-chev{transform:rotate(90deg);color:var(--c-live);}
+  .note-pop{max-height:0;overflow:hidden;opacity:0;transition:max-height .35s cubic-bezier(.2,.75,.2,1), opacity .25s;}
+  .notewrap:hover .note-pop, .notewrap:focus-within .note-pop{max-height:520px;opacity:1;}
+  .note{font-size:10px;color:#9aa1b4;background:transparent;border:0;padding:0 24px 15px;line-height:1.6;margin:0;}
+  .note b{color:var(--ink2);font-weight:700;}
+  .foot{background:linear-gradient(135deg,var(--hd1),var(--hd2));padding:14px 24px;display:flex;justify-content:space-between;
+    font-size:11px;color:var(--muted2);font-weight:500;flex-wrap:wrap;gap:8px;}
+  .foot .eg{color:#cfd4e4;font-family:var(--display);font-weight:600;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ COMMAND HEADER + FILTERS ============ -->
+  <div class="hd">
+    <div class="hd-top">
+      <div class="L">
+        <p class="eyebrow">Marketing Lead Generation · Report</p>
+        <h1>Marketing Lead Generation <span class="lt">Report</span></h1>
+        <p class="tagline">Leads generated by channel — Jun 2025 to Jun 2026, across 48 reps.</p>
+      </div>
+      <div class="readout">
+        <div class="rlab">Lead generation · window</div>
+        <div class="rval num" id="hdTotal">—</div>
+        <div class="rsub" id="hdSub">—</div>
+        <div class="hdspark-lab">13-month lead-gen trend</div>
+        <div class="hdspark" id="hdSpark"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctl">
+        <label for="winSel">Time window</label>
+        <div class="selwrap">
+          <select id="winSel">
+            <option value="this">This month</option>
+            <option value="last">Last month</option>
+            <option value="2">2 months</option>
+            <option value="3">3 months</option>
+            <option value="6" selected>6 months</option>
+            <option value="12">12 months</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+      </div>
+      <div class="ctl">
+        <label for="chSel">Marketing channel</label>
+        <div class="selwrap">
+          <select id="chSel">
+            <option value="all" selected>All channels</option>
+          </select>
+        </div>
+      </div>
+      <div class="ctl">
+        <label>Leaderboard</label>
+        <div class="rseg" id="topSeg">
+          <button data-n="10" class="on">Top 10</button>
+          <button data-n="20">Top 20</button>
+          <button data-n="all">All</button>
+        </div>
+      </div>
+      <div class="winbadge" id="winBadge"></div>
+    </div>
+  </div>
+  <div class="ribbon">
+    <span style="background:#ff1d58"></span><span style="background:#f75990"></span>
+    <span style="background:#fff685"></span><span style="background:#00ddff"></span>
+    <span style="background:#0049b7"></span>
+  </div>
+
+  <!-- ============ KPI STRIP ============ -->
+  <div class="kpis reveal" id="kpis"></div>
+
+  <!-- ============ CONTEXT STRIP (cross-channel, window only) ============ -->
+  <div class="ctxbar reveal" id="ctxbar" style="animation-delay:.03s"></div>
+
+  <!-- ============ RANKING + MOMENTUM ============ -->
+  <div class="grid2 reveal" style="animation-delay:.05s">
+    <div class="panel">
+      <div class="ph">
+        <div>
+          <h2>Top channels by lead generation</h2>
+          <p class="sub" id="rkSub">Ranked over the selected window</p>
+        </div>
+        <div class="phr num" id="rkTot">—</div>
+      </div>
+      <div class="sharebar" id="shareBar"></div>
+      <div class="rk" id="rkRows"></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">
+        <div>
+          <h2>Momentum</h2>
+          <p class="sub" id="momSub">Trending vs the prior equal period</p>
+        </div>
+      </div>
+      <div class="mom" id="momRows"></div>
+    </div>
+  </div>
+
+  <!-- ============ MONTHLY PRODUCTION CHART ============ -->
+  <div class="panel chart-card reveal" style="animation-delay:.1s">
+    <div class="ph ch-dark">
+      <div>
+        <h2 id="chTitle">Monthly lead generation by channel</h2>
+        <p class="sub" id="chSub">Real unit counts per month · current month is MTD</p>
+      </div>
+      <div class="leg" id="chLeg"></div>
+    </div>
+    <div class="plotwrap">
+      <div class="plot" id="plot"></div>
+      <div class="mlabels" id="mlabels"></div>
+    </div>
+  </div>
+
+  <!-- ============ REPS LEADERBOARD ============ -->
+  <div class="panel chart-card reveal" style="animation-delay:.14s">
+    <div class="ph">
+      <div>
+        <h2>Lead Eaters — rep leaderboard</h2>
+        <p class="sub" id="repSub">Leads taken over the selected window</p>
+      </div>
+      <div class="phr num" id="repTot">—</div>
+    </div>
+    <div class="reps" id="repRows"></div>
+    <div class="ina-strip" id="repInactive" style="display:none"></div>
+  </div>
+
+  <!-- ============ SPOTLIGHT · auto insights ============ -->
+  <div class="panel chart-card reveal" id="spotlightCard" style="animation-delay:.16s">
+    <div class="ph">
+      <div>
+        <h2>Spotlight <span class="splite">· auto highlights</span></h2>
+        <p class="sub" id="spotSub">Mathematical read on the current window &amp; channel</p>
+      </div>
+      <button class="swbtn on" id="spotToggle" role="switch" aria-checked="true" title="Toggle insights">
+        <span class="sw-lab">On</span><span class="sw-track"><span class="sw-knob"></span></span>
+      </button>
+    </div>
+    <div class="insights" id="spotBody"></div>
+  </div>
+
+  <div class="notewrap">
+    <button class="note-trigger" type="button" aria-expanded="false">
+      <span class="ni">i</span> Built from your data
+      <span class="note-hint">hover for methodology &amp; rules</span>
+      <span class="note-chev">▸</span>
+    </button>
+    <div class="note-pop"><p class="note"><b>Built from your data.</b> Source: <i>Combined_Agent_Performance_By_Month.xlsx</i> — monthly sheets, <b>Jun 2025–Jun 2026</b> only (earlier months have Kubaru but not the full Dialpad/marketing-source picture, so they're excluded; June 2026 is month-to-date). <b>Lead generation = leads given out, by channel.</b> Live Transfer, Mailers and Emma Outreach come from the Dialpad marketing-source tags (Emma also includes Online Applications + Emma New Purls); Renewals and Rachel likewise. <b>Kubaru = Kubaru Leads Count &minus; PURL-K</b>, because PURL-K already sits inside Kubaru (clamped at zero on the few rep-months where PURL-K exceeds Kubaru). <b>PURL = PURL-K</b> — those were given out as leads, just moved out of Kubaru so nothing is double-counted; Kubaru + PURL therefore equals the original Kubaru Leads Count. <b>PURL-Other is deliberately excluded from the lead totals</b> (those were never given out as leads) and is shown in the context strip for visibility only. <b>Direct / No-Source (17,355) is excluded</b> as non-inbound. The chart, ranking and leaderboard all reconcile to the same per-rep numbers. <b>Tina Kasid's volume is credited to Brian Callahan</b> across every total (he takes those leads); she also appears on her own in the Spotlight. <b>Still open:</b> no agent vs. client-rep field exists in the file, so reps are one list — send a roster to split them. All rules are declarative, so they carry over automatically when the data refreshes from an API.</p></div>
+  </div>
+
+  <div class="foot">
+    <span class="eg">Marketing Lead Generation Report</span>
+    <span id="footWin">All-time · all channels</span>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   DATA LAYER
+   ---------------------------------------------------------------------
+   CHANNELS is local presentation config (names + palette colors).
+   MONTHLY / REPS / CONTEXT are the DATA — today they are inline literals.
+   To populate from an API later, replace init() at the bottom with:
+
+       async function boot(){
+         const d = await fetch(API_URL).then(r=>r.json());
+         MONTHLY = d.monthly; REPS = d.reps; CONTEXT = d.context;
+         init();
+       }
+       boot();
+
+   The payload must match the shapes below (channel keys must match CHANNELS).
+   All transforms (rep merges, spotlight) and rendering run off these — so
+   new data flows through automatically with no other edits.
+   ===================================================================== */
+
+// 1) CHANNELS — marketing lead channels (display order). Colors from the palette.
+const CHANNELS = [
+  { key:'live',     name:'Live Transfer',  color:getCSS('--c-live') },
+  { key:'mailers',  name:'Mailers',        color:getCSS('--c-mailers') },
+  { key:'kubaru',   name:'Kubaru',         color:getCSS('--c-kubaru') },
+  { key:'purl',     name:'PURL',           color:getCSS('--c-purl') },
+  { key:'emma',     name:'Emma Outreach',  color:getCSS('--c-emma') },
+  { key:'renewals', name:'Renewals',       color:getCSS('--c-renewals') },
+  { key:'rachel',   name:'Rachel Outreach',color:getCSS('--c-rachel') },
+];
+
+// 2) MONTHLY — leads given out by channel, per month (Jun 2025 onward, oldest..newest).
+//    Kubaru = Kubaru Leads Count minus PURL-K (PURL-K already sits inside Kubaru, clamped >=0).
+//    PURL   = PURL-K only (these were given out as leads, moved out of Kubaru).
+//    PURL-Other is NOT a lead channel (never given out) — it lives in CONTEXT only.
+//    Direct / No-Source is non-inbound (CONTEXT). `mtd:true` = incomplete month.
+let MONTHLY = [
+    {m:'Jun', y:2025, live:391, mailers:238, kubaru:686, purl:93, emma:0, renewals:15, rachel:0},
+    {m:'Jul', y:2025, live:654, mailers:430, kubaru:430, purl:482, emma:0, renewals:16, rachel:0},
+    {m:'Aug', y:2025, live:487, mailers:683, kubaru:279, purl:725, emma:0, renewals:16, rachel:0},
+    {m:'Sep', y:2025, live:365, mailers:657, kubaru:357, purl:738, emma:532, renewals:15, rachel:0},
+    {m:'Oct', y:2025, live:576, mailers:628, kubaru:155, purl:531, emma:489, renewals:9, rachel:0},
+    {m:'Nov', y:2025, live:709, mailers:305, kubaru:38, purl:282, emma:593, renewals:10, rachel:0},
+    {m:'Dec', y:2025, live:558, mailers:699, kubaru:347, purl:492, emma:608, renewals:2, rachel:0},
+    {m:'Jan', y:2026, live:478, mailers:475, kubaru:95, purl:325, emma:726, renewals:3, rachel:18},
+    {m:'Feb', y:2026, live:436, mailers:640, kubaru:129, purl:236, emma:521, renewals:2, rachel:19},
+    {m:'Mar', y:2026, live:392, mailers:697, kubaru:36, purl:338, emma:439, renewals:14, rachel:8},
+    {m:'Apr', y:2026, live:494, mailers:421, kubaru:280, purl:251, emma:392, renewals:11, rachel:3},
+    {m:'May', y:2026, live:458, mailers:398, kubaru:346, purl:51, emma:47, renewals:5, rachel:5},
+    {m:'Jun', y:2026, live:208, mailers:170, kubaru:149, purl:74, emma:15, renewals:1, rachel:0, mtd:true}
+  ];
+
+// 3) REPS — named reps only, per-channel monthly counts aligned to MONTHLY.
+let REPS = [
+    {name:"Alex Pham", c:{live:[39,83,48,62,48,40,28,25,16,12,28,36,14], mailers:[14,34,50,61,42,15,24,19,27,13,58,60,19], kubaru:[43,21,16,28,14,0,19,5,4,0,13,19,9], purl:[6,26,62,55,36,17,21,16,16,13,11,3,4], emma:[0,0,0,77,44,52,40,75,31,13,27,2,3], rachel:[0,0,0,0,0,0,0,0,2,0,1,2,0]}},
+    {name:"Obi Mojaddidi", c:{live:[55,79,69,49,58,72,48,27,46,47,71,60,12], mailers:[17,38,49,67,43,28,57,24,44,33,5,55,27], kubaru:[37,22,23,20,8,1,21,3,8,7,7,19,9], purl:[5,27,40,46,30,14,19,16,11,10,14,2,3], emma:[0,0,0,29,14,14,18,16,23,16,18,3,0], rachel:[0,0,0,0,0,0,0,0,0,2,0,0,0]}},
+    {name:"Eddy Jin", c:{live:[50,79,90,69,72,86,42,29,6,45,32,0,0], mailers:[18,33,96,51,44,17,36,38,34,63,3,0,0], kubaru:[48,29,15,30,8,5,14,2,4,2,13,1,0], purl:[6,15,54,47,27,11,26,17,7,14,11,0,1], emma:[0,0,0,56,40,23,24,17,11,43,24,0,0], renewals:[0,0,0,0,0,0,0,0,1,0,0,0,0], rachel:[0,0,0,0,0,0,0,2,0,2,0,0,0]}},
+    {name:"Tyler Sagot", c:{live:[24,69,31,61,50,68,30,19,27,26,51,41,26], mailers:[13,42,48,58,36,11,24,40,50,53,71,38,19], kubaru:[41,23,16,23,15,3,15,6,7,3,15,17,9], purl:[4,32,34,52,32,13,24,15,13,14,11,5,3], emma:[0,0,0,7,0,11,4,6,3,1,5,5,0], rachel:[0,0,0,0,0,0,0,0,0,0,0,1,0]}},
+    {name:"Tina Kasid", c:{live:[21,35,47,14,47,45,31,30,37,39,27,18,20], mailers:[26,52,85,60,65,24,42,19,9,6,16,12,9], kubaru:[46,17,5,23,6,4,13,9,2,1,14,13,10], purl:[4,37,43,63,54,13,33,14,17,18,13,0,4], emma:[0,0,0,14,19,14,9,12,20,17,8,0,1], renewals:[0,0,0,0,0,1,0,0,0,0,1,0,0], rachel:[0,0,0,0,0,0,0,1,3,0,0,0,0]}},
+    {name:"Chris Conley", c:{live:[15,64,60,18,26,40,26,10,14,6,24,19,0], mailers:[19,34,40,53,31,26,45,30,55,57,12,7,0], kubaru:[34,22,14,22,8,5,20,0,8,0,10,16,0], purl:[7,26,46,48,29,10,17,19,8,15,11,2,0], emma:[0,0,0,27,4,1,5,6,2,0,0,0,0], rachel:[0,0,0,0,0,0,0,0,0,0,0,2,0]}},
+    {name:"Amy Chi", c:{live:[0,0,0,0,1,29,25,31,31,15,25,34,17], mailers:[0,0,0,0,5,37,92,53,75,103,24,30,14], kubaru:[0,0,0,0,6,0,17,4,7,3,15,19,9], purl:[0,0,0,0,4,17,31,18,15,17,12,3,5], emma:[0,0,0,0,8,56,64,55,44,14,28,1,0]}},
+    {name:"Jack Murphy", c:{live:[12,48,30,8,44,52,1,16,24,14,20,15,4], mailers:[24,37,64,19,27,11,0,29,52,55,29,32,18], kubaru:[42,18,17,19,6,4,1,0,8,0,9,17,9], purl:[1,32,50,31,27,9,3,3,11,17,10,2,3], emma:[0,0,0,6,3,6,0,2,3,2,2,1,0], rachel:[0,0,0,0,0,0,0,0,0,1,0,0,0]}},
+    {name:"Ebelyn Palacios", c:{live:[0,0,0,6,26,24,10,11,29,30,32,58,40], mailers:[0,0,0,19,32,9,16,8,16,21,11,10,8], kubaru:[0,0,0,18,13,1,16,3,5,0,13,17,6], purl:[0,0,1,42,34,16,25,14,14,17,13,2,6], emma:[0,0,0,43,62,13,39,47,33,67,45,4,4], rachel:[0,0,0,0,0,0,0,0,4,1,0,0,0]}},
+    {name:"Julio Aranda", c:{live:[15,28,6,4,4,1,2,1,1,5,4,11,3], mailers:[25,28,39,43,35,12,35,19,19,14,7,9,2], kubaru:[46,28,17,33,9,4,19,2,9,0,18,17,9], purl:[4,40,53,53,35,14,22,18,11,21,11,4,5], emma:[0,0,0,24,16,4,16,21,10,30,10,1,0]}},
+    {name:"Victor Vanzinetti", c:{live:[13,1,0,5,3,7,0,0,1,1,0,0,0], mailers:[14,26,57,77,72,11,37,28,30,25,14,19,5], kubaru:[26,26,21,22,0,0,0,0,0,0,0,0,0], purl:[8,32,47,47,0,0,0,0,0,0,1,0,0], emma:[0,0,0,24,25,35,39,27,38,23,33,6,2], renewals:[2,2,8,1,0,0,0,0,0,0,0,0,0]}},
+    {name:"Charles Della Sala", c:{live:[0,0,0,0,29,21,32,36,7,32,33,19,15], mailers:[0,0,0,0,22,14,18,13,17,53,48,48,21], kubaru:[0,0,0,0,6,2,26,2,8,3,11,18,5], purl:[0,0,1,0,25,17,23,19,10,17,11,1,6], emma:[0,0,0,0,6,27,39,68,24,31,30,5,2], renewals:[0,0,0,0,0,2,0,0,1,0,0,0,0], rachel:[0,0,0,0,0,0,0,0,3,0,1,0,0]}},
+    {name:"Raymond Ho", c:{live:[9,22,15,4,10,13,4,0,0,2,2,1,0], mailers:[16,31,39,34,27,17,34,11,20,27,7,2,0], kubaru:[26,23,23,21,11,0,15,8,6,1,14,19,9], purl:[5,36,57,71,43,18,31,14,14,15,12,2,4], emma:[0,0,0,17,4,2,3,1,0,1,3,0,0]}},
+    {name:"Brian Callahan", c:{live:[0,0,30,29,36,29,10,10,14,5,9,16,5], mailers:[0,0,18,20,37,16,38,35,78,59,44,47,16], kubaru:[0,0,8,17,10,4,14,2,5,3,0,0,0], purl:[0,0,11,13,20,8,17,12,11,2,0,0,0], emma:[0,0,0,2,6,18,20,16,22,0,8,3,0], rachel:[0,0,0,0,0,0,0,2,1,0,0,0,0]}},
+    {name:"Sydney Salvat", c:{live:[0,0,0,0,0,22,72,43,30,16,32,11,29], mailers:[0,0,0,0,0,12,33,8,42,49,49,4,3], kubaru:[0,0,0,0,0,0,20,4,8,1,17,11,5], purl:[0,0,0,0,0,10,20,15,12,15,10,2,8], emma:[0,0,0,0,0,28,27,34,23,27,38,6,1], renewals:[0,0,0,0,0,4,0,0,0,0,0,0,0], rachel:[0,0,0,0,0,0,0,0,0,2,1,0,0]}},
+    {name:"Jessica Buncalan", c:{live:[27,73,23,6,15,12,8,7,11,0,0,0,0], mailers:[18,33,37,20,32,12,31,8,1,0,0,0,0], kubaru:[41,18,6,20,4,0,18,8,11,0,0,0,0], purl:[7,23,30,44,30,16,24,13,8,0,0,0,0], emma:[0,0,0,7,26,17,11,7,20,0,0,0,0]}},
+    {name:"Cristina Salmena", c:{live:[0,0,0,0,0,75,48,34,24,27,23,20,5], mailers:[0,0,0,0,0,14,38,19,27,41,6,18,5], kubaru:[0,0,0,0,0,0,8,8,6,3,14,18,12], purl:[0,0,0,0,1,4,14,15,15,18,13,4,2], emma:[0,0,0,0,0,14,16,16,30,20,25,4,1]}},
+    {name:"Steven Matthews", c:{live:[0,0,0,0,0,0,29,48,41,38,70,71,17], mailers:[0,0,0,0,0,0,9,10,4,4,9,1,3], kubaru:[0,0,0,0,0,0,10,3,4,3,14,18,5], purl:[0,0,0,0,1,4,10,8,16,15,13,3,0], emma:[0,0,0,0,0,0,57,39,55,29,1,1,0]}},
+    {name:"Pat Huynh", c:{live:[13,20,12,0,0,8,0,1,0,0,0,0,0], mailers:[15,18,14,33,43,14,26,7,6,14,5,0,0], kubaru:[39,28,18,21,11,0,13,3,1,0,0,0,0], purl:[8,24,52,47,34,18,32,17,0,0,0,0,0], emma:[0,0,0,3,4,4,2,1,0,0,0,0,0]}},
+    {name:"Brian Nguyen", c:{live:[0,0,0,18,52,8,0,0,0,0,0,0,0], mailers:[0,0,2,1,17,0,0,0,0,0,0,0,0], emma:[0,0,0,154,131,114,15,0,0,0,0,0,0], renewals:[0,0,3,0,0,0,0,0,0,0,0,0,0]}},
+    {name:"Kenneth Tandjung", c:{live:[0,0,0,0,25,23,18,13,29,6,2,0,0], mailers:[0,0,0,0,2,1,5,9,7,1,0,0,0], kubaru:[0,0,0,0,0,0,0,0,0,0,10,0,0], purl:[0,0,0,0,0,0,0,0,0,14,6,0,0], emma:[0,0,0,0,44,55,73,61,39,9,1,0,0]}},
+    {name:"Julian Perez", c:{live:[24,6,0,0,0,0,0,0,0,0,0,0,0], kubaru:[26,28,2,0,6,0,22,7,9,1,13,21,8], purl:[5,35,4,1,28,24,26,14,13,19,14,2,6], emma:[0,0,0,0,0,10,1,9,1,14,19,1,0], renewals:[4,6,0,0,0,0,0,0,0,3,3,0,0], rachel:[0,0,0,0,0,0,0,2,1,0,0,0,0]}},
+    {name:"Ray Salinas", c:{live:[0,0,0,0,0,14,59,37,10,0,0,0,0], mailers:[0,0,0,0,0,1,34,26,16,0,0,0,0], kubaru:[22,0,0,0,0,1,14,4,3,0,0,0,0], purl:[0,1,0,0,2,6,29,18,1,0,0,0,0], emma:[0,0,0,0,0,1,26,54,8,0,0,0,0], rachel:[0,0,0,0,0,0,0,2,5,0,0,0,0]}},
+    {name:"Brandon Huynh", c:{live:[0,0,0,0,0,0,18,35,21,16,2,27,0], mailers:[0,0,0,0,0,0,17,16,3,3,3,5,0], kubaru:[0,0,0,0,0,0,8,4,6,4,4,19,2], purl:[0,0,0,0,0,5,15,13,12,9,4,2,0], emma:[0,0,0,0,0,0,21,19,37,31,1,4,0]}},
+    {name:"Nick Far", c:{live:[1,11,15,9,6,15,15,2,0,0,0,0,0], mailers:[4,12,21,24,13,0,7,2,0,1,0,1,1], kubaru:[24,26,0,22,7,2,11,4,0,0,0,0,0], purl:[2,7,5,18,17,5,13,7,0,0,0,0,0], emma:[0,0,0,8,1,4,10,2,0,0,0,0,0]}},
+    {name:"Tarek Elhossiny", c:{live:[0,0,0,0,0,0,2,13,17,10,7,1,1], mailers:[0,0,0,0,0,0,0,4,7,2,0,0,0], kubaru:[0,0,0,0,0,0,0,0,0,0,15,18,10], purl:[0,0,0,0,0,0,0,0,0,16,11,2,3], emma:[0,0,0,0,0,0,11,34,28,9,7,0,0]}},
+    {name:"Fabian Perez", c:{live:[16,13,0,3,0,0,0,0,0,0,0,0,0], mailers:[3,3,0,7,0,0,0,0,0,0,0,0,0], kubaru:[27,23,13,5,0,0,0,0,0,0,0,0,0], purl:[5,22,30,18,0,0,0,0,0,0,0,0,0], emma:[0,0,0,31,0,0,0,0,0,0,0,0,0], renewals:[1,1,0,4,0,0,0,0,0,0,0,0,0]}},
+    {name:"Danny Villegas", c:{live:[0,0,1,0,0,0,0,0,0,0,0,0,0], mailers:[6,2,1,2,0,0,0,0,0,0,0,0,0], kubaru:[32,21,22,13,0,0,0,0,0,0,0,0,0], purl:[6,29,41,42,0,0,0,0,0,0,0,0,0], emma:[0,0,0,3,0,0,0,0,0,0,0,0,0]}},
+    {name:"Diane Lee", c:{emma:[0,0,0,0,0,26,6,36,4,23,27,0,1], renewals:[0,0,0,5,5,2,1,0,0,1,3,3,1], rachel:[0,0,0,0,0,0,0,4,0,0,0,0,0]}},
+    {name:"Dalton Paceno", c:{live:[10,2,0,0,0,0,0,0,0,0,0,0,0], mailers:[1,1,1,0,0,0,0,0,0,0,0,0,0], kubaru:[25,19,12,0,0,0,0,0,0,0,0,0,0], purl:[5,32,32,0,0,0,0,0,0,0,1,0,0]}},
+    {name:"Jessica Hernandez", c:{emma:[0,0,0,0,0,21,7,28,7,13,22,0,0], renewals:[2,2,1,4,1,1,1,3,0,6,4,2,0], rachel:[0,0,0,0,0,0,0,4,0,0,0,0,0]}},
+    {name:"Johnny Vo", c:{live:[32,21,0,0,0,0,0,0,0,0,0,0,0], mailers:[5,6,0,0,0,0,0,0,0,0,0,0,0], kubaru:[43,9,0,0,0,0,0,0,0,0,0,0,0], purl:[4,2,0,0,0,0,0,0,0,0,0,0,0]}},
+    {name:"Vincent Pham", c:{kubaru:[0,0,0,0,5,2,13,4,0,0,0,0,0], purl:[0,0,0,0,22,13,17,9,0,0,0,0,0]}},
+    {name:"Corey Smith", c:{kubaru:[0,0,0,0,0,0,0,0,0,0,15,18,9], purl:[0,0,0,0,0,0,0,1,1,14,12,3,5]}},
+    {name:"Jessie Ramirez Rojas", c:{kubaru:[0,0,0,0,0,0,0,0,0,0,14,18,9], purl:[0,0,0,0,0,0,0,0,0,15,12,3,5]}},
+    {name:"Brendan Cheng", c:{live:[0,0,0,0,21,5,0,0,0,0,0,0,0], mailers:[0,0,0,0,3,1,0,0,0,0,0,0,0], emma:[0,0,0,0,31,11,3,0,0,0,0,0,0]}},
+    {name:"Pablo Steckman", c:{live:[1,0,0,0,0,0,0,0,0,0,0,0,0], kubaru:[15,29,20,0,0,0,0,0,0,0,0,0,0], purl:[1,3,2,0,0,0,0,0,0,0,0,0,0], renewals:[0,0,2,0,0,0,0,0,0,0,0,0,0]}},
+    {name:"Clayton Dietrich", c:{kubaru:[0,0,0,0,1,0,0,0,0,0,0,0,0], emma:[0,0,0,0,0,11,2,17,5,6,10,0,0], renewals:[5,5,0,1,3,0,0,0,0,4,0,0,0], rachel:[0,0,0,0,0,0,0,1,0,0,0,0,0]}},
+    {name:"Hiep Hoang", c:{live:[0,0,10,0,0,0,0,0,0,0,0,0,0], mailers:[0,0,11,0,0,0,0,0,0,0,0,0,0], kubaru:[0,0,11,0,0,0,0,0,0,0,0,0,0], purl:[0,0,30,0,0,0,0,0,0,0,0,0,0]}},
+    {name:"Jun Coloma", c:{kubaru:[0,0,0,0,0,0,0,0,0,0,12,13,5], purl:[0,0,0,0,0,0,0,0,0,13,14,4,0]}},
+    {name:"Akshay Canadam", c:{live:[14,0,0,0,0,0,0,0,0,0,0,0,0], kubaru:[3,0,0,0,0,0,0,0,0,0,0,0,0], renewals:[1,0,0,0,0,0,0,0,0,0,0,0,0]}},
+    {name:"Oscar Serrano", c:{mailers:[0,0,9,7,0,0,0,0,0,0,0,0,0], renewals:[0,0,2,0,0,0,0,0,0,0,0,0,0]}},
+    {name:"Lauren Falsetti", c:{live:[0,0,0,0,1,0,0,0,0,0,0,0,0], mailers:[0,0,2,1,0,2,1,0,1,0,0,0,0], emma:[0,0,0,0,0,1,0,0,0,0,0,0,0]}},
+    {name:"Peter Marx", c:{live:[0,0,0,0,2,0,0,0,0,0,0,0,0], emma:[0,0,0,0,1,0,0,0,0,0,0,0,0]}},
+    {name:"Alice Gonzalez", c:{purl:[0,0,0,0,0,0,0,0,0,0,0,0,1]}},
+    {name:"Austin Laniyi", c:{purl:[0,1,0,0,0,0,0,0,0,0,0,0,0]}},
+    {name:"Charles Della", c:{kubaru:[0,0,0,0,1,0,0,0,0,0,0,0,0]}},
+    {name:"Ray Rehan", c:{kubaru:[0,0,0,0,0,0,0,0,0,1,0,0,0]}}
+  ];
+
+// CONTEXT — informational monthly figures aligned to MONTHLY (NOT in lead totals):
+//   direct = Direct / No-Source · qc = QC qualified inbound · purlother = PURL-Other records.
+let CONTEXT = {direct:[559,1460,1373,1265,1631,1466,1666,1495,1502,1726,1409,1165,638], qc:[603,1184,1415,1587,1662,1510,1722,1585,1461,1355,1209,862,375], purlother:[0,0,0,0,0,0,0,0,0,0,0,0,6]};
+
+// ---- REP TRANSFORMS (declarative — apply to any data incl. future API) ----
+// MERGE_REPS: fold the left rep's numbers into the right rep (right "takes" them).
+//   Exact names only. Channel totals are unaffected — only the rep dimension merges.
+const MERGE_REPS = { 'Tina Kasid': 'Brian Callahan' };
+// SPOTLIGHT_REPS: still show these reps in their own section below, using their
+//   ORIGINAL (pre-merge) numbers, with a note crediting the merge target.
+const SPOTLIGHT_REPS = ['Tina Kasid'];
+// INACTIVE_REPS: names hidden from Lead Eaters by default (still counted in channel
+//   totals). Toggle live per-rep in the UI; seed permanent ones here or via the API.
+const INACTIVE_REPS = [];
+
+/* =====================================================================
+   ENGINE  —  no need to edit below this line for a data swap.
+   ===================================================================== */
+function getCSS(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+const fmt = n => Math.round(n).toLocaleString();
+
+// --- color helpers: smooth bar gradients + readable labels ---
+function hexToRgb(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function toHex(r,g,b){return '#'+[r,g,b].map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join('');}
+function lighten(hex,t){const[r,g,b]=hexToRgb(hex);return toHex(r+(255-r)*t,g+(255-g)*t,b+(255-b)*t);}
+function darken(hex,t){const[r,g,b]=hexToRgb(hex);return toHex(r*(1-t),g*(1-t),b*(1-t));}
+function lum(hex){const c=hexToRgb(hex).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+function textOn(hex){return lum(hex)>0.62 ? '#26352c' : '#ffffff';}        // dark ink on light fills, white on dark
+function barGradV(hex){return `linear-gradient(180deg, ${lighten(hex,.10)} 0%, ${hex} 100%)`;}
+function barGradH(hex){return `linear-gradient(180deg, ${lighten(hex,.18)} 0%, ${hex} 75%, ${darken(hex,.04)} 100%)`;}
+const MONTH_LONG = {Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',
+  Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
+
+// ---- data prep: apply rep merges + extract spotlight reps ----
+let REPS_MERGED = [];   // working rep list used everywhere (merges applied)
+let SPOTLIGHT = [];     // original spotlight reps for their own section
+function addChannels(dst, src){
+  Object.keys(src).forEach(k=>{
+    if(!dst[k]) dst[k]=src[k].slice();
+    else dst[k]=dst[k].map((v,i)=>v+(src[k][i]||0));
+  });
+}
+function buildReps(){
+  const byName={}; REPS.forEach(r=>byName[r.name]=r);
+  SPOTLIGHT = SPOTLIGHT_REPS.map(n=>byName[n]).filter(Boolean)
+              .map(r=>({...r, mergedInto:MERGE_REPS[r.name]||null}));
+  const merged={};
+  REPS.forEach(r=>{
+    const target=MERGE_REPS[r.name]||r.name;
+    if(!merged[target]) merged[target]={name:target, c:{}};
+    addChannels(merged[target].c, r.c);
+  });
+  REPS_MERGED=Object.values(merged);
+}
+
+const state = { win:'6', channel:'all', topN:'10', inactive:new Set(INACTIVE_REPS), insights:true };
+
+// ---- window helpers ---------------------------------------------------
+// Each window = how many months (count) and how far back the window ends (offset).
+// "Last month" is a single month offset by 1 so it skips the current MTD month.
+const WINDOWS = {
+  this:{count:1,        offset:0, label:'this month',     cmp:'vs last month'},
+  last:{count:1,        offset:1, label:'last month',     cmp:'vs the month before'},
+  '2': {count:2,        offset:0, label:'last 2 months',  cmp:'vs prior 2 months'},
+  '3': {count:3,        offset:0, label:'last 3 months',  cmp:'vs prior 3 months'},
+  '6': {count:6,        offset:0, label:'last 6 months',  cmp:'vs prior 6 months'},
+  '12':{count:12,       offset:0, label:'last 12 months', cmp:'vs prior 12 months'},
+  all: {count:Infinity, offset:0, label:'all time',       cmp:'2nd half vs 1st half'},
+};
+function winCfg(){ return WINDOWS[state.win] || WINDOWS['6']; }
+// [start,end) indices into MONTHLY and into each rep's per-channel arrays
+function windowRange(){
+  const w=winCfg(); const end=MONTHLY.length - w.offset;
+  const n=Math.min(w.count, end);
+  return [Math.max(0,end-n), end];
+}
+function windowCount(){ const r=windowRange(); return r[1]-r[0]; }
+function windowMonths(){ const r=windowRange(); return MONTHLY.slice(r[0],r[1]); }
+// prior equal-length period immediately before the window
+function priorWindowMonths(){
+  const r=windowRange(); const n=r[1]-r[0];
+  return MONTHLY.slice(Math.max(0,r[0]-n), r[0]);
+}
+// Comparison basis for deltas/momentum:
+//  - fixed window -> window vs the prior equal-length period
+//  - all time     -> second half vs first half of the full range
+function comparison(){
+  const ms=windowMonths();
+  if(state.win==='all'){
+    const half=Math.floor(ms.length/2);
+    return { recent:ms.slice(ms.length-half), base:ms.slice(0,ms.length-half), label:winCfg().cmp };
+  }
+  return { recent:ms, base:priorWindowMonths(), label:winCfg().cmp };
+}
+function rowTotal(row, ch){
+  if(ch && ch!=='all') return row[ch]||0;
+  return CHANNELS.reduce((s,c)=>s+(row[c.key]||0),0);
+}
+function channelTotal(months, key){ return months.reduce((s,r)=>s+(r[key]||0),0); }
+function windowLabel(){ return winCfg().label; }
+function rangeLabel(){
+  const ms=windowMonths(); if(!ms.length) return '';
+  const a=ms[0], b=ms[ms.length-1];
+  return `${a.m} ${String(a.y).slice(2)} – ${b.m} ${String(b.y).slice(2)}`;
+}
+
+// ---- delta pill -------------------------------------------------------
+function deltaPct(cur, prev){
+  if(prev<=0) return cur>0 ? {cls:'up',arr:'▲',txt:'new'} : {cls:'flat',arr:'•',txt:'—'};
+  const p=Math.round(((cur-prev)/prev)*100);
+  if(p>2) return {cls:'up',arr:'▲',txt:'+'+p+'%'};
+  if(p<-2) return {cls:'dn',arr:'▼',txt:p+'%'};
+  return {cls:'flat',arr:'•',txt:(p>=0?'+':'')+p+'%'};
+}
+
+// ---- channel select options -----------------------------------------
+function buildChannelOptions(){
+  const sel=document.getElementById('chSel');
+  CHANNELS.forEach(c=>{
+    const o=document.createElement('option'); o.value=c.key; o.textContent=c.name; sel.appendChild(o);
+  });
+}
+
+// ---- KPIs -------------------------------------------------------------
+function renderKPIs(){
+  const ms=windowMonths(), ch=state.channel, cmp=comparison();
+  const cur=ms.reduce((s,r)=>s+rowTotal(r,ch),0);
+  const recentV=cmp.recent.reduce((s,r)=>s+rowTotal(r,ch),0);
+  const baseV=cmp.base.reduce((s,r)=>s+rowTotal(r,ch),0);
+  const d=deltaPct(recentV,baseV);
+
+  // top channel in window
+  let topCh={name:'—',v:0,color:'#c7ccd8'};
+  if(ch==='all'){
+    CHANNELS.forEach(c=>{ const v=channelTotal(ms,c.key); if(v>topCh.v) topCh={name:c.name,v,color:c.color}; });
+  } else {
+    const c=CHANNELS.find(x=>x.key===ch); topCh={name:c.name,v:cur,color:c.color};
+  }
+  const topShare = cur>0 ? Math.round(100*topCh.v/cur) : 0;
+
+  // top rep in window
+  const rd=activeReps();
+  const topRep = rd.length ? rd[0] : {name:'—',value:0,dom:''};
+
+  // best month
+  let best={lab:'—',v:0};
+  ms.forEach(r=>{ const v=rowTotal(r,ch); if(v>best.v) best={lab:`${r.m} ${String(r.y).slice(2)}`,v}; });
+
+  document.getElementById('hdTotal').textContent=fmt(cur);
+  document.getElementById('hdSub').textContent=`${rangeLabel()} · ${ch==='all'?'all channels':CHANNELS.find(c=>c.key===ch).name}`;
+
+  const kpis=[
+    {accent:'var(--c-kubaru)',lab:'Lead generation · window',val:fmt(cur),
+      pill:`<span class="pill ${d.cls}">${d.arr} ${d.txt}</span>`,sub:`${cmp.label} (${fmt(baseV)})`},
+    {accent:topCh.color,lab:ch==='all'?'Top channel':'Selected channel',val:fmt(topCh.v),
+      pill:`<span class="pill flat">${topShare}% of total</span>`,sub:topCh.name},
+    {accent:'var(--c-live)',lab:'Top lead eater',val:fmt(topRep.value),
+      pill:`<span class="pill flat">${state.channel==='all'?(topRep.dom||''):'in channel'}</span>`,sub:topRep.name},
+    {accent:'var(--c-mailers)',lab:'Best month',val:fmt(best.v),
+      pill:'',sub:best.lab},
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(k=>`
+    <div class="kpi" style="--accent:${k.accent}">
+      <div class="klab">${k.lab}</div>
+      <div class="kval num">${k.val} ${k.pill}</div>
+      <div class="ksub">${k.sub}</div>
+    </div>`).join('');
+}
+
+// ---- channel ranking --------------------------------------------------
+function renderRanking(){
+  const ms=windowMonths(), ch=state.channel, cmp=comparison();
+  let rows=CHANNELS.map(c=>({...c, v:channelTotal(ms,c.key), p:channelTotal(cmp.base,c.key), rv:channelTotal(cmp.recent,c.key)}));
+  rows.sort((a,b)=>b.v-a.v);
+  const mx=Math.max(1,...rows.map(r=>r.v));
+  const tot=rows.reduce((s,r)=>s+r.v,0);
+
+  document.getElementById('rkTot').textContent=fmt(ch==='all'?tot:(rows.find(r=>r.key===ch)?.v||0));
+  document.getElementById('rkSub').textContent=`${rangeLabel()} · ${ch==='all'?'all sources':CHANNELS.find(c=>c.key===ch).name+' highlighted'}`;
+
+  document.getElementById('rkRows').innerHTML = rows.map((r,i)=>{
+    const w=Math.max(4,Math.round(100*r.v/mx));
+    const d=deltaPct(r.rv,r.p);
+    const dim = (ch!=='all' && ch!==r.key) ? ' dim':'';
+    return `<div class="rrow${dim}">
+      <span class="rlab"><span class="sw" style="background:${r.color}"></span>${r.name}</span>
+      <span class="track"><span class="fill" style="width:${w}%;background:${barGradH(r.color)};animation-delay:${(i*0.05).toFixed(2)}s"></span></span>
+      <span class="rv"><span class="n num">${fmt(r.v)}</span><span class="d ${d.cls==='up'?'pill up':d.cls==='dn'?'pill dn':'pill flat'}">${d.arr} ${d.txt}</span></span>
+    </div>`;
+  }).join('');
+}
+
+// ---- momentum board (signature) --------------------------------------
+function sparkline(vals, color, dir){
+  const W=130,H=34,pad=3;
+  const mx=Math.max(1,...vals), mn=Math.min(...vals);
+  const span=Math.max(1,mx-mn);
+  const xs=i=> pad + (W-2*pad)*(vals.length<2?0.5:i/(vals.length-1));
+  const ys=v=> pad + (H-2*pad)*(1-(v-mn)/span);
+  const pts=vals.map((v,i)=>`${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join(' ');
+  const last=vals.length-1;
+  const area=`${xs(0).toFixed(1)},${(H-pad)} ${pts} ${xs(last).toFixed(1)},${(H-pad)}`;
+  const fillId='g'+Math.random().toString(36).slice(2,7);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none">
+    <defs><linearGradient id="${fillId}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${color}" stop-opacity=".22"/><stop offset="1" stop-color="${color}" stop-opacity="0"/>
+    </linearGradient></defs>
+    <polygon points="${area}" fill="url(#${fillId})"/>
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${xs(last).toFixed(1)}" cy="${ys(vals[last]).toFixed(1)}" r="3" fill="#fff" stroke="${color}" stroke-width="2"/>
+  </svg>`;
+}
+function renderMomentum(){
+  const ms=windowMonths(), cmp=comparison();
+  // per channel: recent vs base (prior period, or 1st half for all-time)
+  let rows=CHANNELS.map(c=>{
+    const cur=channelTotal(cmp.recent,c.key), pre=channelTotal(cmp.base,c.key);
+    const pct = pre>0 ? ((cur-pre)/pre)*100 : (cur>0?100:0);
+    return {...c, cur, pre, pct, series:ms.map(r=>r[c.key]||0)};
+  });
+  rows.sort((a,b)=>b.pct-a.pct);
+  if(state.channel!=='all'){ rows=rows.filter(r=>r.key===state.channel); }
+  document.getElementById('momSub').textContent = 'Trending — '+cmp.label;
+
+  document.getElementById('momRows').innerHTML = rows.map(r=>{
+    const d=deltaPct(r.cur,r.pre);
+    const cls=d.cls==='up'?'up-c':d.cls==='dn'?'dn-c':'flat-c';
+    return `<div class="mrow">
+      <span class="mlab"><span class="sw" style="background:${r.color}"></span>${r.name}</span>
+      ${sparkline(r.series.length?r.series:[0,0], r.color, d.cls)}
+      <span class="mtag ${cls}"><span class="arrow">${d.arr}</span><span class="mpct num">${d.txt}</span></span>
+    </div>`;
+  }).join('') || `<div class="empty">No channel data for this window.</div>`;
+}
+
+// ---- monthly production chart ----------------------------------------
+function renderChart(){
+  const ms=windowMonths(), ch=state.channel;
+  const segs = ch==='all' ? CHANNELS : CHANNELS.filter(c=>c.key===ch);
+  const totals=ms.map(r=>rowTotal(r,ch));
+  const maxT=Math.max(1,...totals);
+  const H=280;
+
+  // gridlines
+  const step = niceStep(maxT);
+  let lines='';
+  for(let g=step; g<=maxT; g+=step){
+    const pct=Math.round(100*g/maxT);
+    lines+=`<span style="bottom:${pct}%"><b>${fmt(g)}</b></span>`;
+  }
+
+  document.getElementById('chTitle').textContent = ch==='all' ? 'Monthly lead generation by channel' : `Monthly lead generation — ${CHANNELS.find(c=>c.key===ch).name}`;
+  const hasMTD = ms.some(r=>r.mtd);
+  document.getElementById('chSub').textContent = `${rangeLabel()} · ${ch==='all'?'stacked by source':'single channel'}${hasMTD?' · current month is MTD':''}`;
+  document.getElementById('chLeg').innerHTML = segs.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('');
+
+  document.getElementById('plot').innerHTML =
+    `<div class="gridlines">${lines}</div>` +
+    ms.map((r,i)=>{
+      const t=rowTotal(r,ch);
+      // build stack bottom-up: reverse so first channel sits on top
+      const stack = segs.slice().reverse().map(s=>{
+        const v=r[s.key]||0; if(v<=0) return '';
+        const h=Math.round(H*v/maxT);
+        const lab = h>=15 ? `<span class="sv">${fmt(v)}</span>` : '';
+        return `<div class="seg" style="height:${h}px;background:${barGradV(s.color)};color:${textOn(s.color)}">${lab}</div>`;
+      }).join('');
+      const tip=`<div class="tip"><b>${MONTH_LONG[r.m]} ${r.y}</b>${r.mtd?' · <b>MTD</b>':''} · total <b>${fmt(t)}</b><br>`+
+        segs.map(s=>`${s.name}: ${fmt(r[s.key]||0)}`).join(' · ')+`</div>`;
+      return `<div class="mcol${r.mtd?' partial':''}">${tip}
+        <div class="tot num">${fmt(t)}${r.mtd?'<span class="mtd">MTD</span>':''}</div>
+        <div class="stack" style="animation-delay:${(0.25+i*0.04).toFixed(2)}s">${stack}</div></div>`;
+    }).join('');
+
+  document.getElementById('mlabels').innerHTML = ms.map(r=>
+    `<div>${r.m}<span class="yr">'${String(r.y).slice(2)}</span></div>`).join('');
+}
+function niceStep(max){
+  const target=max/5;
+  const pow=Math.pow(10,Math.floor(Math.log10(target)));
+  const n=target/pow;
+  const mult = n<1.5?1 : n<3?2 : n<7?5 : 10;
+  return mult*pow;
+}
+
+// ---- reps leaderboard -------------------------------------------------
+function repDominant(r){
+  let best=CHANNELS[0], bv=-1;
+  CHANNELS.forEach(c=>{ const a=r.c[c.key]; if(a){ const s=a.reduce((x,y)=>x+y,0); if(s>bv){bv=s;best=c;} }});
+  return best;
+}
+function repData(){
+  const r=windowRange(); const start=r[0], end=r[1]; const ch=state.channel;
+  const keys = ch==='all' ? CHANNELS.map(c=>c.key) : [ch];
+  let rows=REPS_MERGED.map(rep=>{
+    const mix={};
+    CHANNELS.forEach(c=>{ const a=rep.c[c.key]; let s=0; if(a){ for(let i=start;i<end;i++) s+=a[i]; } if(s>0) mix[c.key]=s; });
+    let val=0; keys.forEach(k=>{ val += mix[k]||0; });
+    const dom=repDominant(rep);
+    return { name:rep.name, value:val, mix, color:dom.color, dom:dom.name, inactive:state.inactive.has(rep.name) };
+  }).filter(x=>x.value>0);
+  rows.sort((a,b)=>b.value-a.value);
+  return rows;
+}
+function activeReps(){ return repData().filter(r=>!r.inactive); }
+function initials(name){ return name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
+function setInactive(name, off){ if(off) state.inactive.add(name); else state.inactive.delete(name); renderKPIs(); renderReps(); }
+
+function renderReps(){
+  const all=repData();
+  const active=all.filter(r=>!r.inactive);
+  const inactive=all.filter(r=>r.inactive);
+  const rows = state.topN==='all' ? active : active.slice(0, +state.topN);
+  const mx=Math.max(1,...rows.map(r=>r.value),1);
+  const tot=rows.reduce((s,r)=>s+r.value,0);
+  document.getElementById('repTot').textContent=fmt(tot);
+  document.getElementById('repSub').textContent=`${rangeLabel()} · ${state.channel==='all'?'all channels':CHANNELS.find(c=>c.key===state.channel).name} · ${active.length} active${inactive.length?` · ${inactive.length} inactive`:''}`;
+
+  const selColor = state.channel!=='all' ? CHANNELS.find(c=>c.key===state.channel).color : null;
+  document.getElementById('repRows').innerHTML = rows.length ? rows.map((r,i)=>{
+    const w=Math.max(4,Math.round(100*r.value/mx));
+    const share=tot>0?Math.round(100*r.value/tot):0;
+    const col = selColor || r.color;
+    const sub = state.channel==='all' ? ('mostly '+r.dom) : CHANNELS.find(c=>c.key===state.channel).name;
+    const delay=(i*0.03).toFixed(2);
+    let fill;
+    if(state.channel==='all'){
+      const segs=CHANNELS.filter(c=>r.mix[c.key]>0).map(c=>{
+        const pct=(100*r.mix[c.key]/r.value).toFixed(2);
+        return `<span class="ms" title="${c.name}: ${fmt(r.mix[c.key])}" style="flex:0 0 ${pct}%;background:${barGradH(c.color)}"></span>`;
+      }).join('');
+      fill=`<span class="fill mix" style="width:${w}%;animation-delay:${delay}s">${segs}</span>`;
+    } else {
+      fill=`<span class="fill" style="width:${w}%;background:${barGradH(col)};animation-delay:${delay}s"></span>`;
+    }
+    return `<div class="rep">
+      <button class="actbtn on" data-rep="${encodeURIComponent(r.name)}" title="Active — click to hide from Lead Eaters"><span class="adot"></span>Active</button>
+      <span class="who"><span class="av" style="background:${barGradV(col)}">${initials(r.name)}</span>
+        <span class="nm"><span class="n">${r.name}</span><span class="role">${sub}</span></span></span>
+      <span class="track">${fill}</span>
+      <span class="rv"><span class="n num">${fmt(r.value)}</span><span class="s">${share}% of shown</span></span>
+    </div>`;
+  }).join('') : `<div class="empty">No active reps match this filter.</div>`;
+
+  // inactive strip (curated out of Lead Eaters)
+  const strip=document.getElementById('repInactive');
+  if(inactive.length){
+    strip.style.display='';
+    strip.innerHTML = `<span class="ina-lab">Inactive · ${inactive.length}</span>`+
+      inactive.sort((a,b)=>b.value-a.value).map(r=>
+        `<button class="ina-chip" data-rep="${encodeURIComponent(r.name)}" title="Click to make active">${r.name}<span class="x">+</span></button>`
+      ).join('');
+  } else { strip.style.display='none'; strip.innerHTML=''; }
+}
+
+// ---- 100% channel-share bar ----
+function renderShareBar(){
+  const ms=windowMonths();
+  let tots=CHANNELS.map(c=>({c, v:channelTotal(ms,c.key)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  const sum=tots.reduce((s,x)=>s+x.v,0)||1;
+  document.getElementById('shareBar').innerHTML = tots.map(x=>{
+    const pct=100*x.v/sum;
+    const lab = pct>=9 ? `<span style="color:${textOn(x.c.color)}">${Math.round(pct)}%</span>` : '';
+    return `<span class="seg" style="flex:0 0 ${pct.toFixed(2)}%;background:${barGradH(x.c.color)}" title="${x.c.name}: ${fmt(x.v)} · ${Math.round(pct)}%">${lab}</span>`;
+  }).join('');
+}
+
+// ---- header sparkline (static: total production across all months) ----
+function renderHeaderSpark(){
+  const series=MONTHLY.map(m=>rowTotal(m,'all'));
+  document.getElementById('hdSpark').innerHTML = sparkline(series, '#00ddff');
+}
+
+// ---- spotlight: auto mathematical insights for the current window+channel ----
+function tinaTile(){
+  if(!SPOTLIGHT.length) return '';
+  const rg=windowRange(), s=rg[0], e=rg[1], ch=state.channel, rep=SPOTLIGHT[0];
+  let tot=0; CHANNELS.forEach(c=>{ const a=rep.c[c.key]; if(a && (ch==='all'||ch===c.key)){ for(let i=s;i<e;i++) tot+=a[i]; } });
+  return `<div class="ins tina"><div class="tag">Spotlight rep</div>
+    <div class="met num">${fmt(tot)}</div>
+    <div class="lab">Tina Kasid${ch==='all'?'':' · '+CHANNELS.find(c=>c.key===ch).name}</div>
+    <div class="note">credited to <b>${rep.mergedInto||'—'}</b> in every total</div></div>`;
+}
+function buildInsights(){
+  const ms=windowMonths(), cmp=comparison(), ch=state.channel;
+  const out=[];
+  if(ch==='all'){
+    // per-channel window + prior totals
+    const stats=CHANNELS.map(c=>({c, cur:channelTotal(ms,c.key), rec:channelTotal(cmp.recent,c.key), base:channelTotal(cmp.base,c.key)}))
+                        .filter(x=>x.cur>0);
+    const grand=stats.reduce((s,x)=>s+x.cur,0)||1;
+    const total=ms.reduce((s,m)=>s+rowTotal(m,'all'),0);
+    const prior=cmp.base.reduce((s,m)=>s+rowTotal(m,'all'),0);
+    const d=deltaPct(total,prior);
+    // top channel
+    const top=[...stats].sort((a,b)=>b.cur-a.cur)[0];
+    const tShare=Math.round(100*top.cur/grand);
+    out.push({key:tShare>=28, dir:null, met:tShare+'%', lab:top.c.name+' leads generation', note:`${fmt(top.cur)} of ${fmt(grand)} leads`});
+    // total vs prior
+    out.push({key:Math.abs(d.txt.replace(/[^\-0-9]/g,'')*1)>=15 || d.txt==='new', dir:d.cls, met:d.txt, lab:`Leads ${cmp.label}`, note:`${fmt(total)} now · ${fmt(prior)} prior`});
+    // biggest gainer & decliner by % (need base>0)
+    const moves=stats.filter(x=>x.base>0).map(x=>({c:x.c, p:Math.round(100*(x.rec-x.base)/x.base)}));
+    const up=[...moves].sort((a,b)=>b.p-a.p)[0];
+    const dn=[...moves].sort((a,b)=>a.p-b.p)[0];
+    if(up && up.p>0) out.push({key:up.p>=25, dir:'up', met:'+'+up.p+'%', lab:up.c.name+' climbing fastest', note:`${cmp.label}`});
+    if(dn && dn.p<0) out.push({key:dn.p<=-25, dir:'down', met:dn.p+'%', lab:dn.c.name+' cooling fastest', note:`${cmp.label}`});
+    // top rep concentration
+    const reps=activeReps();
+    if(reps.length){
+      const tot=reps.reduce((s,r)=>s+r.value,0)||1;
+      const r0=reps[0]; const sh=Math.round(100*r0.value/tot);
+      const top3=reps.slice(0,3).reduce((s,r)=>s+r.value,0); const sh3=Math.round(100*top3/tot);
+      out.push({key:sh>=15, dir:null, met:sh+'%', lab:`${r0.name} leads the board`, note:`top 3 reps = ${sh3}% of shown`});
+    }
+  } else {
+    const c=CHANNELS.find(x=>x.key===ch);
+    const cur=channelTotal(ms,ch), grand=ms.reduce((s,m)=>s+rowTotal(m,'all'),0)||1;
+    const rec=channelTotal(cmp.recent,ch), base=channelTotal(cmp.base,ch);
+    const d=deltaPct(rec,base);
+    const sh=Math.round(100*cur/grand);
+    out.push({key:sh>=25, dir:null, met:sh+'%', lab:`${c.name} share of all leads`, note:`${fmt(cur)} of ${fmt(grand)} leads`});
+    out.push({key:Math.abs(d.txt.replace(/[^\-0-9]/g,'')*1)>=15 || d.txt==='new', dir:d.cls, met:d.txt, lab:`${c.name} ${cmp.label}`, note:`${fmt(rec)} now · ${fmt(base)} prior`});
+    // best month for this channel
+    let bm=ms[0], bv=-1; ms.forEach(m=>{ const v=m[ch]||0; if(v>bv){bv=v;bm=m;} });
+    out.push({key:false, dir:null, met:fmt(bv), lab:`Peak month · ${bm.m} '${String(bm.y).slice(2)}`, note:`best ${c.name} month in window`});
+    // top rep in channel
+    const reps=activeReps();
+    if(reps.length){ const r0=reps[0]; const sh2=cur>0?Math.round(100*r0.value/cur):0;
+      out.push({key:sh2>=20, dir:null, met:fmt(r0.value), lab:`${r0.name} top in ${c.name}`, note:`${sh2}% of the channel`}); }
+  }
+  // MTD caution
+  if(ms.some(m=>m.mtd)){
+    const mt=ms.find(m=>m.mtd);
+    out.push({key:false, dir:'flat', met:'MTD', lab:`${mt.m} is month-to-date`, note:'partial — trends understated'});
+  }
+  return out;
+}
+function renderSpotlight(){
+  const card=document.getElementById('spotlightCard');
+  document.getElementById('spotSub').textContent = `Mathematical read on ${windowLabel().toLowerCase()} · ${state.channel==='all'?'all channels':CHANNELS.find(c=>c.key===state.channel).name}`;
+  const body=document.getElementById('spotBody');
+  if(!state.insights){ body.innerHTML=`<div class="ins-off">Insights paused — flip the switch to surface highlights.</div>`; return; }
+  const tiles=buildInsights();
+  body.innerHTML = tiles.map(t=>{
+    const cls=['ins', t.key?'key':'minor', t.dir||''].join(' ').trim();
+    const ar = t.dir==='up'?'▲':t.dir==='down'?'▼':'';
+    return `<div class="${cls}"><div class="tag">${t.key?'Key':'Minor'}</div>
+      <div class="met num"><span class="${t.dir||''}">${t.met}</span>${ar?`<span class="ar ${t.dir}">${ar}</span>`:''}</div>
+      <div class="lab">${t.lab}</div><div class="note">${t.note}</div></div>`;
+  }).join('') + tinaTile();
+}
+
+// ---- context strip (Direct / PURL / QC, window only) ----
+function renderContext(){
+  const r=windowRange();
+  const sum=a=>a.slice(r[0],r[1]).reduce((s,v)=>s+v,0);
+  const items=[
+    {dot:'var(--flat)',     t:'Direct / no-source',   v:fmt(sum(CONTEXT.direct)),  s:'non-inbound · excluded from channels'},
+    {dot:'var(--c-emma)',   t:'QC qualified inbound',  v:fmt(sum(CONTEXT.qc)),      s:'true inbound opportunities'},
+    {dot:'var(--c-purl)',   t:'PURL-Other',            v:fmt(sum(CONTEXT.purlother)), s:'not counted as leads · informational'},
+  ];
+  document.getElementById('ctxbar').innerHTML = items.map(i=>`
+    <div class="cx"><span class="dot" style="background:${i.dot}"></span>
+      <div><div class="t">${i.t}</div><div class="v num">${i.v} <small>${i.s}</small></div></div></div>`).join('');
+}
+
+// ---- orchestrate ------------------------------------------------------
+function renderAll(){
+  renderKPIs(); renderContext(); renderRanking(); renderShareBar(); renderMomentum(); renderChart(); renderReps(); renderSpotlight();
+  document.getElementById('winBadge').innerHTML = `Window <b>${windowLabel()}</b> · ${rangeLabel()}`;
+  document.getElementById('footWin').textContent =
+    `${windowLabel()} · ${state.channel==='all'?'all channels':CHANNELS.find(c=>c.key===state.channel).name}`;
+}
+
+// ---- init (call this after loading data — inline now, API-ready later) ----
+function init(){
+  buildReps();                 // apply rep merges + extract spotlight
+  buildChannelOptions();
+  renderHeaderSpark();         // static, full timeline
+  renderAll();
+}
+
+// ---- wire up ----------------------------------------------------------
+document.getElementById('winSel').addEventListener('change', e=>{ state.win=e.target.value; renderAll(); });
+document.getElementById('chSel').addEventListener('change', e=>{ state.channel=e.target.value; renderAll(); });
+document.getElementById('topSeg').addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  [...e.currentTarget.children].forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.topN=b.dataset.n; renderReps();
+});
+// active -> inactive (hide from Lead Eaters)
+document.getElementById('repRows').addEventListener('click', e=>{
+  const b=e.target.closest('.actbtn'); if(!b) return;
+  setInactive(decodeURIComponent(b.dataset.rep), true);
+});
+// inactive chip -> reactivate
+document.getElementById('repInactive').addEventListener('click', e=>{
+  const b=e.target.closest('.ina-chip'); if(!b) return;
+  setInactive(decodeURIComponent(b.dataset.rep), false);
+});
+// spotlight insights on/off
+document.getElementById('spotToggle').addEventListener('click', e=>{
+  state.insights=!state.insights;
+  const b=e.currentTarget; b.classList.toggle('on',state.insights);
+  b.setAttribute('aria-checked', state.insights); b.querySelector('.sw-lab').textContent=state.insights?'On':'Off';
+  renderSpotlight();
+});
+init();
+</script>
+</body>
+</html>
